@@ -1,0 +1,25 @@
+class Solution {
+    public long countPairs(int[] nums, int d) {
+        HashMap<Integer,Integer> hm = new HashMap<>();
+        long ans=0;
+        for(int j=0;j<nums.length;j++){
+            int idx = Math.min(j-1,j-d);
+            if(idx>=0){
+                int sum = digitSum(nums[idx]);
+                hm.put(sum,hm.getOrDefault(sum,0)+1);
+            }
+            int currSum =digitSum(nums[j]);
+            ans+=hm.getOrDefault(currSum,0);
+        }
+        return ans;
+    }
+    private int digitSum(int num){
+        long n=Math.abs((long) num);
+        int sum=0;
+        while(n>0){
+            sum+=n%10;
+            n=n/10;
+        }
+        return sum;
+    }
+}

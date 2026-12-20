@@ -1,0 +1,23 @@
+class Solution {
+    public int countGoodArrays(int[] nums) {
+        int MOD=1_000_000_007;
+        int n=nums.length;
+        int[] z=nums;
+        long[] prev = new long[102];
+        for(int j=1;j<=z[0];j++){
+            prev[j]=1;
+        }
+        for(int i=1;i<n;i++){
+            long[] curr = new long[102];
+            for(int j=1;j<=z[i];j++){
+                curr[j]=( prev[j-1]+prev[j]+prev[j+1]) % MOD;
+            }
+            prev = curr;
+        }
+        long ans=0;
+        for(int j=1;j<=100;j++){
+            ans=(ans+prev[j])%MOD;
+        }
+        return (int) ans;
+    }
+}
